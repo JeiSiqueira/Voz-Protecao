@@ -48,7 +48,13 @@ Se preferir usar um servidor local, você pode utilizar a extensão Live Server 
 bash
 python3 -m http.server 8000
 Depois acesse http://localhost:8000.
+Próximos passos
 
+Melhorias mapeadas para uma próxima versão do projeto:
+
+Adaptar o layout para celulares com media queries, já que os três cartões ficam lado a lado
+Adicionar um botão de saída rápida que redireciona para outro site, recurso de segurança comum em páginas desse tipo
+Incluir mais canais de ajuda: Delegacia da Mulher, Disque 100, CRAS e CREAS
 
 Autoria
 Jeimili Siqueira Mendes GitHub | LinkedIn
