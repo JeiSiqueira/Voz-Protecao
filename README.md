@@ -68,7 +68,7 @@ Depois acesse `http://localhost:8000`.
 - Adicionar um botão de "saída rápida" que redireciona para outro site, um recurso de segurança comum em páginas desse tipo.
 - Incluir mais canais de ajuda (Delegacia da Mulher, Disque 100, CRAS/CREAS).
 
-## Autora
+## Autoria
 
 Feito por [JeiSiqueira](https://github.com/JeiSiqueira).
 
