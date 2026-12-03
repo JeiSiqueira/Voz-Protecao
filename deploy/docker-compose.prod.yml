@@ -1,0 +1,45 @@
+# =========================================================
+# Voz & Proteção - PRODUÇÃO (VPS)
+#
+# Fica em ~/vozeprotecao na VPS, copiado pelo GitHub Actions.
+# O HTTPS é feito pelo Caddy do portfólio, que alcança o site pela
+# rede Docker externa "edge" (alias vozeprotecao-web).
+#
+# Arquivo gerado pelo deploy na VPS (NÃO versionar):
+#   .env -> WEB_IMAGE (versão em uso)
+# =========================================================
+name: vozeprotecao
+
+services:
+  web:
+    image: ${WEB_IMAGE:-ghcr.io/jeisiqueira/voz-protecao:latest}
+    restart: unless-stopped
+    expose:
+      - '8080'
+    networks:
+      edge:
+        aliases:
+          - vozeprotecao-web
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 32M
+          cpus: '0.25'
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+networks:
+  # Rede compartilhada com o Caddy do portfólio
+  edge:
+    external: true
+    name: edge
